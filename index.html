@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#248fc5">
+  <meta name="theme-color" content="#17376b">
   <meta name="description" content="Al-Noor Public School Digital Teachers Diary">
   <title>Al-Noor | Teachers Diary</title>
   <link rel="manifest" href="manifest.json">
@@ -13,26 +13,21 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">AN</div>
-      <div><strong>AL-NOOR PUBLIC SCHOOL</strong><small>Digital Teachers Diary</small></div>
+      <img class="brand-logo" src="assets/school-logo.jpg" alt="Al-Noor Public School logo">
+      <div><strong>Al-Noor Public School</strong><small>Digital Teachers Diary</small></div>
     </div>
-    <button id="installBtn" class="install-btn" hidden>＋ Install App</button>
+    <button id="installBtn" class="install-btn" hidden>＋ Install app</button>
   </header>
 
   <main class="layout">
     <section class="intro">
-      <span class="eyebrow">TEACHER WORKSPACE</span>
-      <h1>Create daily homework diary</h1>
-      <p>Enter your class homework. Your colourful diary image will be ready to download and share.</p>
+      <h1>Make today's homework diary</h1>
+      <p>Fill in the details, pick one of 9 designs, then download the image or share it straight to WhatsApp.</p>
     </section>
 
     <section class="workspace">
       <div class="editor panel">
-        <div class="section-heading">
-          <div><span class="step">01</span><h2>Diary details</h2></div>
-          <span class="small-note">Fill in today's work</span>
-        </div>
-
+        <div class="section-heading"><div><span class="step">1</span><h2>Diary details</h2></div><span class="small-note">Today's work</span></div>
         <div class="form-grid">
           <label>Diary date
             <input id="diaryDate" type="date">
@@ -52,44 +47,43 @@
           <label>Short note (optional)
             <input id="dailyNote" type="text" placeholder="e.g. Complete all work neatly">
           </label>
-          <label class="closing-field">Closing message (editable)
+          <label class="closing-field">Closing message
             <input id="closingMessage" type="text" maxlength="70" value="Have a wonderful learning day!" placeholder="Write your own closing message">
           </label>
         </div>
 
         <div class="section-heading subjects-heading">
-          <div><span class="step">02</span><h2>Subjects & homework</h2></div>
+          <div><span class="step">2</span><h2>Subjects &amp; homework</h2></div>
           <button id="addSubject" class="text-btn" type="button">＋ Add subject</button>
         </div>
         <div id="subjects" class="subjects-list"></div>
 
         <div class="section-heading design-heading">
-          <div><span class="step">03</span><h2>Choose diary style</h2></div>
+          <div><span class="step">3</span><h2>Choose a design</h2></div>
+          <span class="small-note">9 styles</span>
         </div>
-        <div class="themes" role="group" aria-label="Diary design">
-          <button class="theme-option active" data-theme="sky" type="button"><i class="swatch sky"></i>Sky blue</button>
-          <button class="theme-option" data-theme="lavender" type="button"><i class="swatch lavender"></i>Lavender</button>
-          <button class="theme-option" data-theme="peach" type="button"><i class="swatch peach"></i>Peach</button>
-          <button class="theme-option" data-theme="mint" type="button"><i class="swatch mint"></i>Mint</button>
-        </div>
+        <div id="themes" class="themes" role="group" aria-label="Diary design"></div>
 
         <div class="actions">
-          <button id="generateBtn" class="primary-btn" type="button">Generate diary image <span>↗</span></button>
+          <button id="generateBtn" class="primary-btn" type="button">Update image</button>
           <button id="resetBtn" class="secondary-btn" type="button">Clear form</button>
         </div>
         <p id="status" class="status" aria-live="polite"></p>
       </div>
 
       <aside class="preview-panel">
-        <div class="preview-title"><div><span class="step">PREVIEW</span><h2>Your diary image</h2></div><span class="live-dot">● Live</span></div>
+        <div class="preview-title"><h2>Your diary image</h2><span class="live-dot">Live preview</span></div>
         <div class="preview-stage">
           <canvas id="diaryCanvas" width="1080" height="1350" aria-label="Diary image preview"></canvas>
         </div>
-        <button id="downloadBtn" class="download-btn" type="button">↓ Download PNG image</button>
-        <p class="preview-hint">Download the image and share it in your class WhatsApp group.</p>
+        <div class="dl-row">
+          <button id="downloadBtn" class="download-btn" type="button">Download PNG</button>
+          <button id="shareBtn" class="share-btn" type="button">Share</button>
+        </div>
+        <p class="preview-hint">Download the image and send it to your class WhatsApp group.</p>
       </aside>
     </section>
-    <footer>AL-NOOR PUBLIC SCHOOL <span>•</span> Knowledge is Power</footer>
+    <footer>Al-Noor Public School · Knowledge is Power</footer>
   </main>
   <script src="app.js"></script>
 </body>
